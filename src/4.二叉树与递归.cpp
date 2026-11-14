@@ -1,6 +1,7 @@
 #include<iostream>
 #include<vector>
 #include<stack>
+#include<queue>
 #include<algorithm>
 using namespace std;
 
@@ -177,11 +178,27 @@ vector<int> postorderTraversal(TreeNode* root) {
 
 //102. 二叉树的层序遍历
 //层序: 逐层地，从左到右访问所有节点
-//递归写法
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
-        
+        vector<vector<int>> ans;
+        queue<TreeNode*> ql;
+        if(root == nullptr) return ans;
+        ql.push(root);
+        while(!ql.empty()){
+            int n = ql.size();
+            vector<int> vl;
+            for(int i = 0; i < n; ++i){
+                TreeNode *node = ql.front();
+                ql.pop();
+                vl.push_back(node->val);
+
+                if(node->left != nullptr) ql.push(node->left);
+                if(node->right != nullptr) ql.push(node->right);
+            }
+            ans.push_back(vl);
+        }
+        return ans;
     }
 };
 int main()
