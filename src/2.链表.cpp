@@ -16,12 +16,12 @@ struct ListNode {
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        ListNode *pre = nullptr, *next = nullptr;
+        ListNode *pre = nullptr, *nextNode = nullptr;
         while(head != nullptr){
-            next = head->next;
+            nextNode = head->next;
             head->next = pre;
             pre = head;
-            head = next;
+            head = nextNode;
         }
         return pre;
        
