@@ -291,6 +291,7 @@ public:
 //222. 完全二叉树的节点个数
 //满二叉树节点数: 2^h-1
 //利用二分搜索
+//递归版
 class Solution {
 public:
     int search(TreeNode *root, int h){
@@ -325,6 +326,47 @@ public:
         }
         
         return search(root, h);
+    }
+};
+
+//非递归版
+class Solution {
+public:
+    int countNodes(TreeNode* root) {
+        if (!root) return 0;
+
+        // 求整棵树高度（沿最左路径）
+        int h = 0;
+        for (TreeNode* p = root; p; p = p->left) ++h;
+
+        int ans = 0;
+        TreeNode* node = root;
+
+        while (true) {
+            if (h == 1) {                 // 只剩一个节点
+                ans += 1;
+                break;
+            }
+            if (h == 2) {                 // 最多 2 层：满 3 个，或只有左孩子 2 个
+                ans += (node->right ? 3 : 2);
+                break;
+            }
+
+            // 求右子树高度（从 node->right 沿最左）
+            int curH = 0;
+            for (TreeNode* p = node->right; p; p = p->left) ++curH;
+
+            // 无论哪边满，满子树节点数都是 2^curH - 1
+            ans += (1 << curH) - 1;
+            ans += 1;                     // 当前 node 自己
+
+            if (curH + 1 == h)            // 左右等高 → 左子树满 → 进入右子树
+                node = node->right;
+            else                          // 右子树矮一层 → 右子树满 → 进入左子树
+                node = node->left;
+            --h;                          // 高度减一，继续
+        }
+        return ans;
     }
 };
 int main()
