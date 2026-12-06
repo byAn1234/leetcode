@@ -223,21 +223,21 @@ public:
         int n = str.size();
         int cnts[256];
         int ans = 0;
-
+        //require是字母数
         for (int require = 1; require <= 26; require++) {
             memset(cnts, 0, sizeof(cnts));
             // collect : 窗口中一共收集到的种类数
             // satisfy : 窗口中达标的种类数(次数>=k)
             for (int l = 0, r = 0, collect = 0, satisfy = 0; r < n; r++) {
-                cnts[(unsigned char)str[r]]++;
-                if (cnts[(unsigned char)str[r]] == 1) collect++;
-                if (cnts[(unsigned char)str[r]] == k) satisfy++;
+                cnts[str[r]]++;
+                if (cnts[str[r]] == 1) collect++;
+                if (cnts[str[r]] == k) satisfy++;
 
                 // l....r 种类超了！l位置的字符，窗口中吐出来！
                 while (collect > require) {
-                    if (cnts[(unsigned char)str[l]] == 1) collect--;
-                    if (cnts[(unsigned char)str[l]] == k) satisfy--;
-                    cnts[(unsigned char)str[l++]]--;
+                    if (cnts[str[l]] == 1) collect--;
+                    if (cnts[str[l]] == k) satisfy--;
+                    cnts[str[l++]]--;
                 }
                 // l.....r : 以r结尾、种类数不超的最大长度
                 if (satisfy == require) {
