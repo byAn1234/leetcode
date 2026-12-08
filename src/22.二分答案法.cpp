@@ -75,10 +75,23 @@ class Solution {
 public:
     int smallestDistancePair(vector<int>& nums, int k) {
         sort(nums.begin(), nums.end());
+
+        int n = nums.size();
         int l = 0, r = nums.back() - nums.front();
 
         auto check = [&](int num){
-            return true;
+            //滑动窗口统计符合的数对
+            int cnt = 0, diff = 0;
+            int left = 0;
+            for(int right = 0; right < n; ++right){
+                diff = nums[right] - nums[left];
+                while(diff > num){
+                    ++left;
+                    diff = nums[right] - nums[left];
+                }
+                cnt += right - left;
+            }
+            return cnt >= k;
         };
 
         while(l < r){
@@ -92,6 +105,41 @@ public:
         return l;
     }
 };
+
+//2141. 同时运行 N 台电脑的最长时间
+//二分
+class Solution {
+public:
+    long long maxRunTime(int n, vector<int>& batteries) {
+        int s = batteries.size();
+        long long l = 0, r = 0;
+        for(int &i : batteries){
+            r += i;
+        }
+        r = r / n + 1;
+
+        auto check = [&](long long t){
+            long long need = t * n, total = 0;
+            for(int &i : batteries){
+                total += min(t, (long long)i);
+            }
+            if(total >= need) return true;
+            return false;
+        };
+
+        while(l < r){
+            long long m = l + (r - l + 1) / 2; // 向上取整
+            if(check(m)){
+                l = m;       // m 可行，尝试更大
+            }else{
+                r = m - 1;   // m 不可行，缩小
+            }
+        }
+        return l;
+    }
+};
+
+//用最小堆模拟模拟
 
 int main()
 {
